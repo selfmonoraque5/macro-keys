@@ -1,7 +1,7 @@
 id = "macro_keys"
 name = "Macro Keys"
-version = "1.0.0"
-description = "Keys that send your chat messages and commands: twelve macros, each with up to five lines, sent all at once (with a delay between), one per press, or typed into the chat for you to finish. Set them up in an in-game editor (K) and bind their keys in Controls. Paced to stay under the server's spam kick."
+version = "1.0.1"
+description = "Keys that send your chat messages and commands: twelve macros, each with up to five lines, sent all at once (with a delay between), one per press, or typed into the chat for you to finish. Set them up in an in-game editor (K) and bind their keys in Controls. Paced to stay under the server's spam kick; nothing waiting is sent after you leave a server or change world."
 authors = ["selfmonoraque5"]
 license = "MIT"
 license_url = "https://github.com/selfmonoraque5/macro-keys/blob/main/LICENSE"

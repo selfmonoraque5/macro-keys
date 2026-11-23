@@ -10,7 +10,8 @@ Keys that send your chat messages and commands, for [Horizon](https://github.com
 - **An in-game editor**: press **K** (rebind it in Controls). Bind each macro's key in
   **Options > Controls > Macro Keys**; modifiers like Ctrl or Shift work too.
 - **Safe pacing**: messages wait rather than trip the server's chat spam kick, and anything
-  still waiting is dropped when you leave a server.
+  still waiting is dropped when you leave a server or the world changes (another server behind a proxy, or
+  another dimension).
 
 The macros are kept in `config/macro_keys.txt` in your game folder, which you can also edit by
 hand.

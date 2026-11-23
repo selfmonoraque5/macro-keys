@@ -1,7 +1,7 @@
 //! Macro Keys on Horizon's mod API: twelve keys, each sending its own chat messages or
 //! commands, set up in an in-game editor. Inspired by CommandKeys (TerminalMC); written anew.
 use mod_api::{
-    self, ClientHost, ClientPlayerLoggingOutEvent, ClientTickPostEvent, ConfigPath, Flow, Hooks,
+    self, ClientHost, ClientLevelUnloadEvent, ClientPlayerLoggingOutEvent, ClientTickPostEvent, ConfigPath, Flow, Hooks,
     KeyConflictContext, KeyRegistration, Registrar, RegistrationContext, ScreenCharTypedPreEvent,
     ScreenKeyPressedPreEvent, ScreenMouseButtonPressedPreEvent, ScreenMouseButtonReleasedPreEvent,
     ScreenMouseDraggedPreEvent, ScreenRenderPostEvent,
@@ -139,6 +139,12 @@ impl Hooks for MacroKeys {
 
     /// Nothing waiting is sent to the next server.
     fn client_player_logging_out(&self, _: &mut dyn ClientHost, _: &mut ClientPlayerLoggingOutEvent) {
+        state().runner.clear();
+    }
+
+    /// Nor to another world: a proxy moving the player to another backend unloads the level
+    /// without logging out (a dimension change also does, and stops a macro there too).
+    fn client_level_unload(&self, _: &mut dyn ClientHost, _: &mut ClientLevelUnloadEvent<'_>) {
         state().runner.clear();
     }
 
